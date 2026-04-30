@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Personal - HUSI</title>
+
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+
+  <style>
+    /* Navbar personalizada colores institucionales */
+    .navbar-custom {
+      background-color: #0d3b66;
+    }
+
+    .navbar-brand img {
+      height: 50px;
+      margin-right: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar institucional -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="Imagen/Logo HUSI.jpg" alt="Logo HUSI" class="me-2" style="height: 80px;">
+        <span class="text-white fw-bold">Hospital Universitario San Ignacio</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    <h2 class="text-center" style="color: #0d3b66; font-weight: bold;">Registro de Personal</h2>
+
+    <!-- Formulario de registro -->
+    <form id="formRegistro" class="card p-4 mb-4 shadow-sm">
+      <h4>Datos Personales</h4>
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="nombre" class="form-label">Nombre</label>
+          <input type="text" class="form-control" id="nombre" required>
+        </div>
+        <div class="col-md-6">
+          <label for="apellidos" class="form-label">Apellidos</label>
+          <input type="text" class="form-control" id="apellidos" required>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-4">
+          <label for="tipoDocumento" class="form-label">Tipo de documento</label>
+          <select id="tipoDocumento" class="form-select">
+            <option value="CC">C.C.</option>
+            <option value="TI">T.I.</option>
+            <option value="CE">C.E.</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label for="numeroDocumento" class="form-label">Número de documento</label>
+          <input type="text" class="form-control" id="numeroDocumento" required>
+        </div>
+        <div class="col-md-4">
+          <label for="fechaNacimiento" class="form-label">Fecha de nacimiento</label>
+          <input type="date" class="form-control" id="fechaNacimiento">
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="telefono" class="form-label">Teléfono</label>
+          <input type="tel" class="form-control" id="telefono">
+        </div>
+      </div>
+
+      <h4>Datos Contractuales</h4>
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="tipoContrato" class="form-label">Tipo de contrato</label>
+          <select id="tipoContrato" class="form-select" required>
+            <option value="">Seleccione...</option>
+            <option value="indefinido">Indefinido</option>
+            <option value="fijo">Fijo</option>
+            <option value="aprendizaje">Contrato de aprendizaje</option>
+            <option value="temporal">Temporal</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label for="cargo" class="form-label">Cargo</label>
+          <select id="cargo" class="form-select" required>
+            <option value="">Seleccione...</option>
+            <option value="medico">Médico</option>
+            <option value="enfermera">Enfermera</option>
+            <option value="administrativo">Administrativo</option>
+            <option value="auxiliar">Auxiliar</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="duracionContrato" class="form-label">Duración del contrato</label>
+          <select id="duracionContrato" class="form-select" required>
+            <option value="">Seleccione...</option>
+            <option value="6meses">6 meses</option>
+            <option value="1anio">1 año</option>
+            <option value="2anios">2 años</option>
+            <option value="indefinido">Indefinido</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label for="jornadaLaboral" class="form-label">Jornada laboral</label>
+          <select id="jornadaLaboral" class="form-select" required>
+            <option value="">Seleccione...</option>
+            <option value="diurna">Diurna</option>
+            <option value="nocturna">Nocturna</option>
+            <option value="mixta">Mixta</option>
+            <option value="medioTiempo">Medio tiempo</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="salario" class="form-label">Salario</label>
+          <input type="number" class="form-control" id="salario" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn" style="background-color:#0d3b66;color:#ffffff;">Registrar</button>
+    </form>
+
+   <!-- Tabla de personal registrado -->
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Cargo</th>
+      <th>Fecha Ingreso</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody id="tablaPersonalBody">
+    <tr 
+      data-nombre="Julian" 
+      data-apellidos="Rodriguez" 
+      data-tipodocumento="CC" 
+      data-documento="123456" 
+      data-telefono="3201234567" 
+      data-cargo="Jefe Enfermeros" 
+      data-salario="2500000">
+      <td>Julian Rodriguez</td>
+      <td>Jefe Enfermeros</td>
+      <td>30/02/2000</td>
+      <td>
+        <button class="btn btn-info btn-sm" onclick="consultarUsuario(this)">Consultar</button>
+        <button class="btn btn-warning btn-sm" onclick="editarUsuario(this)">Editar</button>
+        <button class="btn btn-danger btn-sm" onclick="eliminarUsuario(this)">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- Modal Consultar -->
+<div class="modal fade" id="modalConsultar" tabindex="-1" aria-labelledby="consultarLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header text-white" style="background-color: #0d3b66;">
+        <h5 class="modal-title" id="consultarLabel">Datos del Personal</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body" id="contenidoConsultar">
+        <!-- Aquí se insertan los datos dinámicamente -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/Registro.js"></script>
+</body>
+</html>
