@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio de Sesión - HUSI</title>
+ <link href="css/bootstrap.min.css" rel="stylesheet">
+<link href="css/style.css" rel="style.css">
+
+
+
+  <style>
+    body {
+      background: linear-gradient(to right, #0d3b66, #1c4e80);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .login-card {
+      background-color: #ffffff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .login-card h3 {
+      color: #0d3b66;
+      margin-bottom: 20px;
+    }
+
+    .login-card i {
+      font-size: 3rem;
+      color: #0d3b66;
+      margin-bottom: 10px;
+    }
+
+    .btn-custom {
+      background-color: #0d3b66;
+      color: #ffffff;
+    }
+
+    .error-message {
+      color: red;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-card">
+    <i class="bi bi-person-circle"></i>
+    <h3>Inicio de Sesión</h3>
+    <form onsubmit="return login();">
+      <div class="mb-3">
+        <input type="text" class="form-control" id="usuario" placeholder="Usuario" required>
+      </div>
+      <div class="mb-3">
+        <input type="password" class="form-control" id="contrasena" placeholder="Contraseña" required>
+      </div>
+      <button type="submit" class="btn btn-custom w-100">Ingresar</button>
+      <p id="error" class="error-message"></p>
+    </form>
+  </div>
+
+  <script>
+    function login() {
+      const usuario = document.getElementById("usuario").value;
+      const contrasena = document.getElementById("contrasena").value;
+      const error = document.getElementById("error");
+
+      if (usuario === "admin" && contrasena === "1234") {
+        localStorage.setItem("usuario", usuario);
+        window.location.href = "index.html";
+      } else {
+        error.textContent = "Usuario o contraseña incorrectos";
+      }
+      return false;
+    }
+  </script>
+
+  <script src="js/Login.js"></script>
+</body>
+</html>
