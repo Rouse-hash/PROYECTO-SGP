@@ -1,0 +1,168 @@
+/* ================================
+   COLORES INSTITUCIONALES
+================================ */
+:root {
+  --azul-husi: #0d3b66;
+  --azul-husi-hover: #0b2f4f;
+  --blanco: #ffffff;
+}
+
+/* ================================
+   BOTONES PERSONALIZADOS
+================================ */
+.btn-husi {
+  background-color: var(--azul-husi);
+  color: var(--blanco);
+  border: none;
+}
+
+.btn-husi:hover {
+  background-color: var(--azul-husi-hover);
+  color: var(--blanco);
+}
+
+/* ================================
+   NAVBAR PERSONALIZADA
+================================ */
+.navbar-custom {
+  background-color: var(--azul-husi);
+}
+
+.Logo HUSI {
+  height: 40px;
+  margin-right: 10px;
+}
+
+/* ================================
+   LOGIN
+================================ */
+body.login-page {
+  background: linear-gradient(to right, var(--azul-husi), #1c4e80);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.login-card {
+  background-color: var(--blanco);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 400px;
+}
+
+/* ================================
+   TARJETAS PRINCIPALES
+================================ */
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+.card .btn {
+  margin-top: 10px;
+}
+
+/* Ajustes generales */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Navbar institucional */
+.navbar-custom {
+  background-color: #0d3b66;
+}
+
+.navbar-brand img {
+  height: 40px;
+  margin-right: 10px;
+}
+
+.navbar-brand span {
+  font-size: 1.2rem;
+  color: white;
+}
+
+/* Botones coherentes */
+.btn {
+  border-radius: 4px;
+}
+
+/* Botón principal */
+.btn-primary {
+  background-color: #0d3b66;
+  border-color: #0d3b66;
+}
+
+.btn-primary:hover {
+  background-color: #0b2f52;
+  border-color: #0b2f52;
+}
+
+.titulo-institucional {
+  color: #0d3b66;
+  font-weight: bold;
+}
+
+/* Encabezado de tabla */
+.table thead {
+  background-color: #0d3b66;
+  color: white;
+}
+
+/* Filas alternas */
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: #f2f2f2;
+}
+
+/* Botones de acción */
+.btn-info {
+  background-color: #0d3b66;
+  border-color: #0d3b66;
+  color: white;
+}
+
+.btn-warning {
+  background-color: #f4b400;
+  border-color: #f4b400;
+  color: black;
+}
+
+.btn-danger {
+  background-color: #d9534f;
+  border-color: #d9534f;
+  color: white;
+}
+
+.btn-husi-descargar {
+  background-color: #0d3b66; /* azul institucional */
+  color: #fff;
+  border: none;
+}
+
+.btn-husi-descargar:hover {
+  background-color: #0b3257; /* tono más oscuro al pasar el mouse */
+}
+
+/* ================================
+   FOOTER FIJO ABAJO
+================================ */
+html, body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+footer {
+  margin-top: auto;
+}
+
