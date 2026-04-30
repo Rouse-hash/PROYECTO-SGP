@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestión de Personal - HUSI</title>
+
+    <!-- Bootstrap CSS local -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+
+    <!-- Estilo Institucional -->
+    <style>
+        /* Navbar personalizada azul oscuro */
+        .navbar-custom {
+            background-color: #0d3b66;
+        }
+
+        .navbar-brand img {
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        /* Layout para que el footer quede abajo */
+        html, body {
+            height: 100%;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        footer {
+            margin-top: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra de navegación con logo -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="Imagen/Logo HUSI.jpg" alt="Logo HUSI">
+                <span>Hospital Universitario San Ignacio HUSI</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://www.husi.org.co/" target="_blank">Conócenos</a>
+                    </li>
+                </ul>
+                <span class="navbar-text text-white">
+                    Usuario: <strong id="usuarioNavbar"></strong>
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="text-center py-5" style="background-color:#0d3b66; color:#ffffff;">
+        <h1 class="display-4">
+            Bienvenido al Sistema de Gestión de Personal <span id="usuarioNombre"></span>
+        </h1>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="container my-5">
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-5">
+                <div class="card shadow text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Registro de Personal</h5>
+                        <p class="card-text">Administra la información de médicos, enfermeras y administrativos.</p>
+                        <a href="registro.html" class="btn" style="background-color:#0d3b66; color:#fff;">Entrar</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="card shadow text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Gestión Documental</h5>
+                        <p class="card-text">Administra todos los documentos contractuales.</p>
+                        <a href="Gestion documental.html" class="btn" style="background-color:#0d3b66; color:#ffffff;">Entrar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="text-center py-4" style="background-color:#0d3b66; color:#ffffff;">
+        <div class="container">
+            <h6 class="mb-2">Hospital Universitario San Ignacio</h6>
+            <p class="mb-1" style="color:#f8f9fa;">Sistema de Gestión de Personal</p>
+            <p class="mb-0" style="color:#dcdcdc;">&copy; 2025 Hospital Universitario San Ignacio - Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <script>
+        const usuario = localStorage.getItem("usuario");
+        if (usuario) {
+            document.getElementById("usuarioNavbar").textContent = usuario;
+        } else {
+            document.getElementById("usuarioNavbar").textContent = "Invitado";
+        }
+    </script>
+</body>
+</html>
